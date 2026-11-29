@@ -53,7 +53,6 @@
     "@loopback/rest-crud": "^0.20.1",
     "@loopback/rest-explorer": "^9.0.1",
     "@loopback/service-proxy": "^9.0.1",
-    "ibm_db": "^4.1.1",
     "loopback-connector-cloudant": "^2.5.0",
     "loopback-connector-db2": "^2.2.3",
     "tslib": "^2.9.1"
@@ -64,7 +63,6 @@
     "@loopback/testlab": "^9.0.1",
     "@types/node": "^22",
     "eslint": "^8.57.1",
-    "shelljs": "0.10.0",
     "source-map-support": "0.5.21",
     "tsc-watch": "7.2.1",
     "typescript": "6.0.2"
