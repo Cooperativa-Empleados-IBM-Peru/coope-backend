@@ -28,7 +28,6 @@
     "test:dev": "lb-mocha --allow-console-logs dist/__tests__/**/*.js && npm run posttest",
     "docker:build": "docker build -t coopeibm-dataapi .",
     "docker:run": "docker run -p 3000:3000 -d coopeibm-dataapi",
-    "migrate": "node ./dist/migrate",
     "openapi-spec": "node ./dist/openapi-spec",
     "start": "node dist/.",
     "clean": "lb-clean dist *.tsbuildinfo .eslintcache"
