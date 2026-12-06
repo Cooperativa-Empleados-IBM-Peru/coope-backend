@@ -153,7 +153,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  isadmin?: string;
+  isadmin?: boolean;
 
   @property({
     type: 'string',
