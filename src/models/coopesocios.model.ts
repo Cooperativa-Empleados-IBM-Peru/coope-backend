@@ -77,6 +77,7 @@ export class Coopesocios extends Entity {
 
   @property({
     type: 'string',
+    required: true,
     length: 70,
     // precision: ,
     scale: 0,
@@ -86,10 +87,10 @@ export class Coopesocios extends Entity {
       dataLength: 70,
       dataPrecision: undefined,
       dataScale: 0,
-      nullable: 'Y',
+      nullable: 'N',
     },
   })
-  emailempleado?: string;
+  emailempleado: string;
 
   @property({
     type: 'string',
@@ -179,7 +180,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'TIPDID',
+      columnName: 'TIPODOCID',
       dataType: 'CHARACTER',
       dataLength: 1,
       dataPrecision: undefined,
@@ -187,7 +188,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  tipdid?: string;
+  tipodocid?: string;
 
   @property({
     type: 'string',
@@ -195,7 +196,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'DOCIDE',
+      columnName: 'DOCIDNRO',
       dataType: 'VARCHAR',
       dataLength: 11,
       dataPrecision: undefined,
@@ -203,7 +204,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  docide?: string;
+  docidnro?: string;
 
   @property({
     type: 'string',
@@ -211,7 +212,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'APEPAT',
+      columnName: 'APELLIDOPAT',
       dataType: 'VARCHAR',
       dataLength: 20,
       dataPrecision: undefined,
@@ -219,7 +220,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  apepat?: string;
+  apellidopat?: string;
 
   @property({
     type: 'string',
@@ -227,7 +228,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'APEMAT',
+      columnName: 'APELLIDOMAT',
       dataType: 'VARCHAR',
       dataLength: 20,
       dataPrecision: undefined,
@@ -235,7 +236,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  apemat?: string;
+  apellidomat?: string;
 
   @property({
     type: 'string',
@@ -243,7 +244,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'NOMBRE',
+      columnName: 'NOMBRES',
       dataType: 'VARCHAR',
       dataLength: 30,
       dataPrecision: undefined,
@@ -251,7 +252,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  nombre?: string;
+  nombres?: string;
 
   @property({
     type: 'string',
@@ -259,7 +260,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'DIRECC',
+      columnName: 'DIRECCION',
       dataType: 'VARCHAR',
       dataLength: 80,
       dataPrecision: undefined,
@@ -267,7 +268,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  direcc?: string;
+  direccion?: string;
 
   @property({
     type: 'string',
@@ -275,7 +276,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'LOCALI',
+      columnName: 'DISTRITO',
       dataType: 'VARCHAR',
       dataLength: 40,
       dataPrecision: undefined,
@@ -283,7 +284,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  locali?: string;
+  distrito?: string;
 
   @property({
     type: 'string',
@@ -291,7 +292,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'PROVIN',
+      columnName: 'PROVINCIA',
       dataType: 'VARCHAR',
       dataLength: 40,
       dataPrecision: undefined,
@@ -299,7 +300,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  provin?: string;
+  provincia?: string;
 
   @property({
     type: 'string',
@@ -307,7 +308,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'DEPART',
+      columnName: 'DEPARTAMENTO',
       dataType: 'VARCHAR',
       dataLength: 40,
       dataPrecision: undefined,
@@ -315,7 +316,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  depart?: string;
+  departamento?: string;
 
   @property({
     type: 'string',
@@ -323,7 +324,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'NCOMPL',
+      columnName: 'UBICACION',
       dataType: 'VARCHAR',
       dataLength: 60,
       dataPrecision: undefined,
@@ -331,23 +332,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  ncompl?: string;
-
-  @property({
-    type: 'string',
-    length: 50,
-    // precision: ,
-    scale: 0,
-    db2: {
-      columnName: 'NOMBC2',
-      dataType: 'VARCHAR',
-      dataLength: 50,
-      dataPrecision: undefined,
-      dataScale: 0,
-      nullable: 'Y',
-    },
-  })
-  nombc2?: string;
+  ubicacion?: string;
 
   @property({
     type: 'string',
@@ -355,7 +340,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'TELCEL',
+      columnName: 'CELULAR',
       dataType: 'VARCHAR',
       dataLength: 9,
       dataPrecision: undefined,
@@ -363,7 +348,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  telcel?: string;
+  celular?: string;
 
   @property({
     type: 'string',
@@ -371,7 +356,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'NACION',
+      columnName: 'NACIONALIDAD',
       dataType: 'CHARACTER',
       dataLength: 1,
       dataPrecision: undefined,
@@ -379,7 +364,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  nacion?: string;
+  nacionalidad?: string;
 
   @property({
     type: 'string',
@@ -387,7 +372,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'CCIUDA',
+      columnName: 'CIUDAD',
       dataType: 'VARCHAR',
       dataLength: 6,
       dataPrecision: undefined,
@@ -395,7 +380,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  cciuda?: string;
+  ciudad?: string;
 
   @property({
     type: 'string',
@@ -403,7 +388,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'NOMCON',
+      columnName: 'NOMBRECONYUGE',
       dataType: 'VARCHAR',
       dataLength: 40,
       dataPrecision: undefined,
@@ -411,7 +396,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  nomcon?: string;
+  nombreconyuge?: string;
 
   @property({
     type: 'string',
@@ -419,7 +404,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'DNICY',
+      columnName: 'DNICONYUGE',
       dataType: 'VARCHAR',
       dataLength: 8,
       dataPrecision: undefined,
@@ -427,7 +412,7 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  dnicy?: string;
+  dniconyuge?: string;
 
   @property({
     type: 'string',
@@ -435,7 +420,7 @@ export class Coopesocios extends Entity {
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'ESTCIV',
+      columnName: 'ESTADOCIVIL',
       dataType: 'CHARACTER',
       dataLength: 1,
       dataPrecision: undefined,
@@ -443,55 +428,55 @@ export class Coopesocios extends Entity {
       nullable: 'Y',
     },
   })
-  estciv?: string;
+  estadocivil?: string;
 
   @property({
-    type: 'string',
-    length: 2,
+    type: 'number',
+    length: 4,
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'CARGAM',
-      dataType: 'VARCHAR',
-      dataLength: 2,
+      columnName: 'CARGAFAMILIAR',
+      dataType: 'INTEGER',
+      dataLength: 4,
       dataPrecision: undefined,
       dataScale: 0,
       nullable: 'Y',
     },
   })
-  cargam?: string;
+  cargafamiliar?: number;
 
   @property({
     type: 'string',
-    length: 20,
+    length: 40,
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'OFICIO',
+      columnName: 'PROFESION',
       dataType: 'VARCHAR',
-      dataLength: 20,
+      dataLength: 40,
       dataPrecision: undefined,
       dataScale: 0,
       nullable: 'Y',
     },
   })
-  oficio?: string;
+  profesion?: string;
 
   @property({
-    type: 'string',
-    length: 2,
+    type: 'number',
+    length: 4,
     // precision: ,
     scale: 0,
     db2: {
-      columnName: 'SECTO1',
-      dataType: 'VARCHAR',
-      dataLength: 2,
+      columnName: 'NHIJOS',
+      dataType: 'INTEGER',
+      dataLength: 4,
       dataPrecision: undefined,
       dataScale: 0,
       nullable: 'Y',
     },
   })
-  secto1?: string;
+  nhijos?: number;
 
   @property({
     type: 'string',
