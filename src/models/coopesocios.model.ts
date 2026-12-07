@@ -448,13 +448,13 @@ export class Coopesocios extends Entity {
 
   @property({
     type: 'string',
-    length: 20,
+    length: 40,
     // precision: ,
     scale: 0,
     db2: {
       columnName: 'PROFESION',
       dataType: 'VARCHAR',
-      dataLength: 20,
+      dataLength: 40,
       dataPrecision: undefined,
       dataScale: 0,
       nullable: 'Y',
