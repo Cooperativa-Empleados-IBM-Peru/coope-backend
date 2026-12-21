@@ -67,7 +67,7 @@ export class Vwsociosdetalle extends Entity {
     scale: 0,
     db2: {
       columnName: 'EMAILEMPLEADO',
-      dataType: 'CHARACTER',
+      dataType: 'VARCHAR',
       dataLength: 50,
       dataPrecision: undefined,
       dataScale: 0,

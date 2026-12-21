@@ -103,8 +103,9 @@ export class UsersController {
   }
 
   private async isAdminEmail(email: string): Promise<boolean> {
+    // VWCOOPEADMINS lists every Admin e-mail (both columns) trimmed and lower-cased
     const admins = await this.adminsRepository.find({
-      where: {or: [{emailempleado: email}, {emailempleado2: email}]},
+      where: {emailempleado: email.toLowerCase()},
       limit: 1,
     });
     return admins.length > 0;
