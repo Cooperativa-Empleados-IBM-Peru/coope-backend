@@ -44,7 +44,7 @@ describe('UsersController', () => {
   it('returns uuid and isAdmin=true when the user is in VWCOOPEADMINS', async () => {
     const {controller} = givenController({
       socios: [{uuid: 'abc   '}],
-      admins: [{codempleado: '1'}],
+      admins: [{emailempleado: 'a@b.com'}],
     });
     expect(await controller.login({email: 'a@b.com'})).to.eql({
       uuid: 'abc',
@@ -99,6 +99,15 @@ describe('UsersController', () => {
         email: 'a@b.com',
       }),
     ).to.eql({isAdmin: false});
+  });
+
+  it('looks the Admin up by lower-cased e-mail in the one-column view', async () => {
+    const {controller, filters} = givenController({admins: [{}]});
+    await controller.isAdmin({email: ' Admin@IBM.com '});
+    expect(filters[0]).to.eql({
+      where: {emailempleado: 'admin@ibm.com'},
+      limit: 1,
+    });
   });
 
   it('rejects an empty email', async () => {

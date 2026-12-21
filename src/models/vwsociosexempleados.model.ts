@@ -80,7 +80,7 @@ export class Vwsociosexempleados extends Entity {
     scale: 0,
     db2: {
       columnName: 'EMAILEMPLEADO',
-      dataType: 'CHARACTER',
+      dataType: 'VARCHAR',
       dataLength: 70,
       dataPrecision: undefined,
       dataScale: 0,
