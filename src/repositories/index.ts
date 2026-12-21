@@ -47,6 +47,7 @@ export * from './prps.repository';
 export * from './prsolafirma.repository';
 export * from './siniestros.repository';
 export * from './tipodocid.repository';
+export * from './userslogin.repository';
 export * from './videos.repository';
 export * from './vwcoopeadmins.repository';
 export * from './vwmasterlookup.repository';

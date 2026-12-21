@@ -1,14 +1,10 @@
-import {inject} from '@loopback/core';
 import {repository} from '@loopback/repository';
 import {HttpErrors, post, requestBody, RequestBodyObject} from '@loopback/rest';
-import {Db2CoopeDataSource} from '../datasources';
-import {db2config} from '../datasources/env';
 import {
+  UsersloginRepository,
   VwcoopeadminsRepository,
   VwsociosactivosRepository,
 } from '../repositories';
-
-const IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 const EMAIL_BODY: Partial<RequestBodyObject> = {
   required: true,
@@ -35,8 +31,8 @@ export class UsersController {
     private sociosActivosRepository: VwsociosactivosRepository,
     @repository(VwcoopeadminsRepository)
     private adminsRepository: VwcoopeadminsRepository,
-    @inject('datasources.db2coope')
-    private dataSource: Db2CoopeDataSource,
+    @repository(UsersloginRepository)
+    private usersloginRepository: UsersloginRepository,
   ) {}
 
   /**
@@ -112,16 +108,9 @@ export class UsersController {
   }
 
   private async registerLogin(email: string): Promise<void> {
-    const schema = db2config.schema ?? 'COOPE';
-    if (!IDENTIFIER.test(schema)) {
-      throw new Error('Invalid DB2_SCHEMA');
-    }
     try {
-      // The schema is trusted configuration validated above; the email is bound as a parameter.
-      await this.dataSource.execute(
-        `INSERT INTO ${schema}.USERSLOGIN (EMAILEMPLEADO, FECLOGIN) VALUES (?, CURRENT TIMESTAMP)`,
-        [email],
-      );
+      // FECLOGIN is omitted so DB2 sets it (DEFAULT CURRENT_TIMESTAMP, full precision)
+      await this.usersloginRepository.create({emailempleado: email});
     } catch (err) {
       // A failing audit insert must not prevent the login
       console.error('Error inserting into USERSLOGIN:', (err as Error).message);

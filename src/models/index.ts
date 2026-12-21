@@ -47,6 +47,7 @@ export * from './prps.model';
 export * from './prsolafirma.model';
 export * from './siniestros.model';
 export * from './tipodocid.model';
+export * from './userslogin.model';
 export * from './videos.model';
 export * from './vwcoopeadmins.model';
 export * from './vwmasterlookup.model';

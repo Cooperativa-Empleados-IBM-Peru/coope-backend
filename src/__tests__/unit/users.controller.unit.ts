@@ -1,17 +1,12 @@
 import {expect} from '@loopback/testlab';
 import {UsersController} from '../../controllers/users.controller';
 
-interface Executed {
-  sql: string;
-  params: unknown[];
-}
-
 function givenController(options: {
   socios?: Array<{uuid: string}>;
   admins?: unknown[];
   failInsert?: boolean;
 }) {
-  const executed: Executed[] = [];
+  const created: unknown[] = [];
   const filters: unknown[] = [];
   const sociosRepo = {
     find: async (filter: unknown) => {
@@ -25,19 +20,22 @@ function givenController(options: {
       return options.admins ?? [];
     },
   };
-  const dataSource = {
-    execute: async (sql: string, params: unknown[]) => {
-      executed.push({sql, params});
+  const usersloginRepo = {
+    create: async (data: unknown) => {
+      created.push(data);
       if (options.failInsert) throw new Error('db down');
+      return data;
     },
   };
 
   const controller = new UsersController(
     sociosRepo as unknown as ConstructorParameters<typeof UsersController>[0],
     adminsRepo as unknown as ConstructorParameters<typeof UsersController>[1],
-    dataSource as unknown as ConstructorParameters<typeof UsersController>[2],
+    usersloginRepo as unknown as ConstructorParameters<
+      typeof UsersController
+    >[2],
   );
-  return {controller, executed, filters};
+  return {controller, created, filters};
 }
 
 describe('UsersController', () => {
@@ -69,14 +67,12 @@ describe('UsersController', () => {
     expect((await two.controller.login({email: 'a@b.com'})).uuid).to.equal('');
   });
 
-  it('binds the email as a SQL parameter (no string concatenation)', async () => {
+  it('registers the login in USERSLOGIN through the repository', async () => {
     const evil = "x'); DROP TABLE USERSLOGIN; --";
-    const {controller, executed, filters} = givenController({});
+    const {controller, created, filters} = givenController({});
     await controller.login({email: evil});
-    expect(executed).to.have.length(1);
-    expect(executed[0].sql).not.to.containEql('DROP');
-    expect(executed[0].sql).to.containEql('VALUES (?, CURRENT TIMESTAMP)');
-    expect(executed[0].params).to.eql([evil]);
+    // Only the email is sent: DB2 sets FECLOGIN (DEFAULT CURRENT_TIMESTAMP)
+    expect(created).to.eql([{emailempleado: evil}]);
     expect(JSON.stringify(filters[0])).to.containEql('emailempleado2');
   });
 

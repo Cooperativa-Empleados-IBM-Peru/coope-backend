@@ -3,49 +3,19 @@ import {
   CountSchema,
   Filter,
   FilterExcludingWhere,
-  repository,
   Where,
+  repository,
 } from '@loopback/repository';
-import {
-  del,
-  get,
-  getModelSchemaRef,
-  param,
-  patch,
-  post,
-  put,
-  requestBody,
-  response,
-} from '@loopback/rest';
+import {get, getModelSchemaRef, param, response} from '@loopback/rest';
 import {Vwsociosibm} from '../models';
 import {VwsociosibmRepository} from '../repositories';
 
+/** Read-only controller: Vwsociosibm is a DB2 view. */
 export class VwsociosibmController {
   constructor(
     @repository(VwsociosibmRepository)
     public vwsociosibmRepository: VwsociosibmRepository,
   ) {}
-
-  @post('/vwsociosibm')
-  @response(200, {
-    description: 'Vwsociosibm model instance',
-    content: {'application/json': {schema: getModelSchemaRef(Vwsociosibm)}},
-  })
-  async create(
-    @requestBody({
-      content: {
-        'application/json': {
-          schema: getModelSchemaRef(Vwsociosibm, {
-            title: 'NewVwsociosibm',
-            exclude: ['uuid'],
-          }),
-        },
-      },
-    })
-    vwsociosibm: Omit<Vwsociosibm, 'uuid'>,
-  ): Promise<Vwsociosibm> {
-    return this.vwsociosibmRepository.create(vwsociosibm);
-  }
 
   @get('/vwsociosibm/count')
   @response(200, {
@@ -76,25 +46,6 @@ export class VwsociosibmController {
     return this.vwsociosibmRepository.find(filter);
   }
 
-  @patch('/vwsociosibm')
-  @response(200, {
-    description: 'Vwsociosibm PATCH success count',
-    content: {'application/json': {schema: CountSchema}},
-  })
-  async updateAll(
-    @requestBody({
-      content: {
-        'application/json': {
-          schema: getModelSchemaRef(Vwsociosibm, {partial: true}),
-        },
-      },
-    })
-    vwsociosibm: Vwsociosibm,
-    @param.where(Vwsociosibm) where?: Where<Vwsociosibm>,
-  ): Promise<Count> {
-    return this.vwsociosibmRepository.updateAll(vwsociosibm, where);
-  }
-
   @get('/vwsociosibm/{id}')
   @response(200, {
     description: 'Vwsociosibm model instance',
@@ -110,42 +61,5 @@ export class VwsociosibmController {
     filter?: FilterExcludingWhere<Vwsociosibm>,
   ): Promise<Vwsociosibm> {
     return this.vwsociosibmRepository.findById(id, filter);
-  }
-
-  @patch('/vwsociosibm/{id}')
-  @response(204, {
-    description: 'Vwsociosibm PATCH success',
-  })
-  async updateById(
-    @param.path.string('id') id: string,
-    @requestBody({
-      content: {
-        'application/json': {
-          schema: getModelSchemaRef(Vwsociosibm, {partial: true}),
-        },
-      },
-    })
-    vwsociosibm: Vwsociosibm,
-  ): Promise<void> {
-    await this.vwsociosibmRepository.updateById(id, vwsociosibm);
-  }
-
-  @put('/vwsociosibm/{id}')
-  @response(204, {
-    description: 'Vwsociosibm PUT success',
-  })
-  async replaceById(
-    @param.path.string('id') id: string,
-    @requestBody() vwsociosibm: Vwsociosibm,
-  ): Promise<void> {
-    await this.vwsociosibmRepository.replaceById(id, vwsociosibm);
-  }
-
-  @del('/vwsociosibm/{id}')
-  @response(204, {
-    description: 'Vwsociosibm DELETE success',
-  })
-  async deleteById(@param.path.string('id') id: string): Promise<void> {
-    await this.vwsociosibmRepository.deleteById(id);
   }
 }

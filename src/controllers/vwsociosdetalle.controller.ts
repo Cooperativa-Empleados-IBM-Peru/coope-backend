@@ -1,63 +1,21 @@
 import {FilterExcludingWhere, repository} from '@loopback/repository';
-import {get, getModelSchemaRef, param} from '@loopback/rest';
+import {get, getModelSchemaRef, param, response} from '@loopback/rest';
 import {Vwsociosdetalle} from '../models';
 import {VwsociosdetalleRepository} from '../repositories';
 
+/** Read-only controller: Vwsociosdetalle is a DB2 view. */
 export class VwsociosdetalleController {
   constructor(
     @repository(VwsociosdetalleRepository)
     public vwsociosdetalleRepository: VwsociosdetalleRepository,
   ) {}
 
-  /*
-    @get('/vwsociosdetalles/count', {
-      responses: {
-        '200': {
-          description: 'Vwsociosdetalle model count',
-          content: {'application/json': {schema: CountSchema}},
-        },
-      },
-    })
-    async count(
-      @param.where(Vwsociosdetalle) where?: Where<Vwsociosdetalle>,
-    ): Promise<Count> {
-      return this.vwsociosdetalleRepository.count(where);
-    }
-  */
-  /*
-   @get('/vwsociosdetalles', {
-     responses: {
-       '200': {
-         description: 'Array of Vwsociosdetalle model instances',
-         content: {
-           'application/json': {
-             schema: {
-               type: 'array',
-               items: getModelSchemaRef(Vwsociosdetalle, {includeRelations: true}),
-             },
-           },
-         },
-       },
-     },
-   })
-   async find(
-     @param.filter(Vwsociosdetalle) filter?: Filter<Vwsociosdetalle>,
-   ): Promise<Vwsociosdetalle[]> {
-     return this.vwsociosdetalleRepository.find(filter);
-   }
- */
-
-  @get('/vwsociosdetalles/{id}', {
-    responses: {
-      '200': {
-        description: 'Vwsociosdetalle model instance',
-        content: {
-          'application/json': {
-            schema: getModelSchemaRef(Vwsociosdetalle, {
-              includeRelations: true,
-            }),
-          },
-        },
+  @get('/vwsociosdetalles/{id}')
+  @response(200, {
+    description: 'Vwsociosdetalle model instance',
+    content: {
+      'application/json': {
+        schema: getModelSchemaRef(Vwsociosdetalle, {includeRelations: true}),
       },
     },
   })

@@ -20,6 +20,8 @@ export interface CloudantClientConfig {
 export type CloudantApi = Pick<
   CloudantV1,
   | 'postAllDocs'
+  | 'postBulkDocs'
+  | 'getDatabaseInformation'
   | 'postFind'
   | 'getDocument'
   | 'postDocument'
@@ -29,7 +31,31 @@ export type CloudantApi = Pick<
 
 type JsonObject = CloudantV1.JsonObject;
 
+/** Some documents of a `_bulk_docs` request were not written. */
+export class BulkWriteError extends Error {
+  /** True when every failed document was a revision conflict. */
+  readonly conflict: boolean;
+
+  constructor(
+    total: number,
+    readonly failed: CloudantV1.DocumentResult[],
+  ) {
+    const first = failed[0];
+    super(
+      `_bulk_docs failed for ${failed.length || 'some'} of ${total} documents` +
+        (first
+          ? ` (first: ${first.id}: ${first.error} ${first.reason ?? ''})`
+          : ''),
+    );
+    this.name = 'BulkWriteError';
+    this.conflict =
+      failed.length > 0 && failed.every(r => r.error === 'conflict');
+  }
+}
+
 const TIMEOUT_MS = 15000;
+// Bulk writes carry up to a few MB per request
+const BULK_TIMEOUT_MS = 60000;
 
 // Mango (_find) body keys accepted from the UI, mapped to the SDK parameter names
 const FIND_KEYS: Record<string, keyof CloudantV1.PostFindParams> = {
@@ -120,6 +146,77 @@ export class CloudantClient {
     return this.call((api, signal) =>
       api.deleteDocument({db, docId, rev, signal}),
     );
+  }
+
+  /** Whether Cloudant credentials are configured. */
+  get configured(): boolean {
+    return this.api !== undefined;
+  }
+
+  /**
+   * Returns the database information, failing when the database does not
+   * exist or cannot be read. For internal jobs: errors are not mapped to HTTP.
+   */
+  async databaseInformation(
+    db: string,
+  ): Promise<CloudantV1.DatabaseInformation> {
+    const api = this.requireApi();
+    const response = await api.getDatabaseInformation({
+      db,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    return response.result;
+  }
+
+  /**
+   * Document ids (and revisions) in the given id range, without the
+   * documents. For internal jobs: errors are not mapped to HTTP.
+   */
+  async listDocIds(
+    db: string,
+    range: {startKey?: string; endKey?: string; limit?: number},
+  ): Promise<Array<{id: string; rev: string}>> {
+    const api = this.requireApi();
+    const response = await api.postAllDocs({
+      db,
+      ...range,
+      includeDocs: false,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    return response.result.rows
+      .filter(row => row.value?.rev)
+      .map(row => ({id: row.id ?? row.key, rev: row.value!.rev}));
+  }
+
+  /**
+   * Writes documents with `_bulk_docs` and returns the new revisions by id.
+   * Cloudant answers 201 even when some documents fail, so every
+   * per-document result is checked: any failure rejects with a
+   * {@link BulkWriteError}. For internal jobs: errors are not mapped to HTTP.
+   */
+  async bulkWrite(
+    db: string,
+    docs: JsonObject[],
+  ): Promise<Map<string, string>> {
+    const api = this.requireApi();
+    const response = await api.postBulkDocs({
+      db,
+      bulkDocs: {docs},
+      signal: AbortSignal.timeout(BULK_TIMEOUT_MS),
+    });
+    const results = response.result ?? [];
+    const failed = results.filter(r => r.error || !r.rev);
+    if (failed.length > 0 || results.length !== docs.length) {
+      throw new BulkWriteError(docs.length, failed);
+    }
+    return new Map(results.map(r => [r.id, r.rev!]));
+  }
+
+  private requireApi(): CloudantApi {
+    if (!this.api) {
+      throw new Error('Cloudant is not configured correctly');
+    }
+    return this.api;
   }
 
   private async call(

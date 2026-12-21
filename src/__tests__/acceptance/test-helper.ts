@@ -16,6 +16,8 @@ export async function setupApplication(): Promise<AppWithClient> {
 
   const app = new CoopeibmDataapiApplication({
     rest: restConfig,
+    // Tests must not schedule the DB2 -> Cloudant backup
+    backup: {enabled: false},
   });
 
   await app.boot();
