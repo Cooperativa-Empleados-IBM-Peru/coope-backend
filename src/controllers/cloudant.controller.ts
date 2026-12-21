@@ -54,11 +54,7 @@ export class CloudantController {
     @param.path.string('db') db: string,
     @param.query.boolean('include_docs') includeDocs?: boolean,
   ): Promise<unknown> {
-    return this.cloudant.request({
-      method: 'GET',
-      segments: [this.database(db), '_all_docs'],
-      query: includeDocs ? {['include_docs']: 'true'} : {},
-    });
+    return this.cloudant.allDocs(this.database(db), includeDocs === true);
   }
 
   @post('/cloudant/{db}/_find', {responses: JSON_RESPONSE})
@@ -66,11 +62,7 @@ export class CloudantController {
     @param.path.string('db') db: string,
     @requestBody(ANY_OBJECT) query: object,
   ): Promise<unknown> {
-    return this.cloudant.request({
-      method: 'POST',
-      segments: [this.database(db), '_find'],
-      body: query,
-    });
+    return this.cloudant.find(this.database(db), query);
   }
 
   @get('/cloudant/{db}/{id}', {responses: JSON_RESPONSE})
@@ -78,10 +70,7 @@ export class CloudantController {
     @param.path.string('db') db: string,
     @param.path.string('id') id: string,
   ): Promise<unknown> {
-    return this.cloudant.request({
-      method: 'GET',
-      segments: [this.database(db), this.docId(id)],
-    });
+    return this.cloudant.getDocument(this.database(db), this.docId(id));
   }
 
   @post('/cloudant/{db}', {responses: JSON_RESPONSE})
@@ -89,11 +78,7 @@ export class CloudantController {
     @param.path.string('db') db: string,
     @requestBody(ANY_OBJECT) doc: object,
   ): Promise<unknown> {
-    return this.cloudant.request({
-      method: 'POST',
-      segments: [this.database(db)],
-      body: doc,
-    });
+    return this.cloudant.createDocument(this.database(db), doc);
   }
 
   @put('/cloudant/{db}/{id}', {responses: JSON_RESPONSE})
@@ -102,11 +87,11 @@ export class CloudantController {
     @param.path.string('id') id: string,
     @requestBody(ANY_OBJECT) doc: object,
   ): Promise<unknown> {
-    return this.cloudant.request({
-      method: 'PUT',
-      segments: [this.database(db), this.docId(id)],
-      body: doc,
-    });
+    return this.cloudant.replaceDocument(
+      this.database(db),
+      this.docId(id),
+      doc,
+    );
   }
 
   @del('/cloudant/{db}/{id}', {responses: JSON_RESPONSE})
@@ -118,11 +103,7 @@ export class CloudantController {
     if (!REV.test(rev ?? '')) {
       throw new HttpErrors.BadRequest('Invalid rev');
     }
-    return this.cloudant.request({
-      method: 'DELETE',
-      segments: [this.database(db), this.docId(id)],
-      query: {rev},
-    });
+    return this.cloudant.deleteDocument(this.database(db), this.docId(id), rev);
   }
 
   private database(db: string): string {
