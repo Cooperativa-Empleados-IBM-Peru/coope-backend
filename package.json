@@ -47,6 +47,7 @@
     "@ibm-cloud/cloudant": "^0.12.30",
     "@loopback/boot": "^9.0.2",
     "@loopback/core": "^7.0.15",
+    "@loopback/cron": "^0.14.2",
     "@loopback/extension-health": "^0.4.13",
     "@loopback/repository": "^8.0.15",
     "@loopback/rest": "^15.0.16",

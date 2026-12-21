@@ -22,3 +22,27 @@ export const db2config = {
   user: process.env.DB2_USERNAME,
   schema: process.env.DB2_SCHEMA,
 };
+
+const DEFAULT_BACKUP_CRON = '0 0 */12 * * *';
+const DEFAULT_BACKUP_RETENTION_DAYS = 45;
+
+function positiveInteger(value: string | undefined, fallback: number): number {
+  if (value === undefined || value.trim() === '') return fallback;
+  const parsed = Number(value);
+  if (Number.isInteger(parsed) && parsed > 0) return parsed;
+  console.warn(`Invalid positive integer "${value}", using ${fallback}`);
+  return fallback;
+}
+
+// Scheduled backup of COOPESOCIOS and USERSLOGIN to the Cloudant database
+// socios-backups (created manually). BACKUP_CRON uses the 6-field cron
+// syntax (with seconds) and the clock of the server running the task.
+export const backupconfig = {
+  enabled: process.env.BACKUP_ENABLED !== 'false',
+  cron: process.env.BACKUP_CRON?.trim() || DEFAULT_BACKUP_CRON,
+  retentionDays: positiveInteger(
+    process.env.BACKUP_RETENTION_DAYS,
+    DEFAULT_BACKUP_RETENTION_DAYS,
+  ),
+  database: 'socios-backups',
+};
